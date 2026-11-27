@@ -1,0 +1,261 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>District Ageing Fact Sheet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: an academic one-page district fact sheet for journalists and researchers
+   IDEA the India Nutrition Series district profiles: teal band, coral district on a grey state map, yellow callout
+   PICTURE the state map with the chosen district in coral, labelled with a leader line
+   COLOUR white paper, teal #3a9fae band and section bars, coral #e8445a for the district and 2036, yellow #f6c623 callout, grey #d9dcdf map
+   TYPE Roboto Slab 700 for titles and figures + Inter for text
+   LAYOUT landscape sheet that fits one laptop screen: teal header with title and controls, then three columns
+          (map | population + facilities | highlights + interpretation), notes strip at the bottom; stacks on narrow screens */
+:root{color-scheme:light;--bg:#e6eef0;--ink:#1f2a30;--soft:#55636a;--teal:#3a9fae;--tealdk:#2c7f8b;--tealpale:#e3f1f3;--coral:#e8445a;--yellow:#f6c623;--yellowpale:#fdf3c8;--grey:#d9dcdf;--rule:#d3dde0;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{background:var(--bg);min-height:100vh;margin:0;font:14px/1.45 Inter,Arial,sans-serif;color:var(--ink);overflow-x:clip}
+.wrap{max-width:1440px;margin:0 auto;padding-block:16px 28px;padding-left:max(2vw,12px,env(safe-area-inset-left,0px));padding-right:max(2vw,12px,env(safe-area-inset-right,0px))}
+.sheet{background:var(--paper);box-shadow:0 1px 4px #0003;display:flex;flex-direction:column}
+
+/* header: title left, controls right */
+.head{background:var(--teal);color:#fff;padding:14px 22px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 28px;align-items:end}
+.head .series{font:500 13px Inter,Arial,sans-serif;margin:0 0 4px;opacity:.95}
+.head h1{font:700 clamp(26px,2.6vw,38px)/1.05 'Roboto Slab',Georgia,serif;margin:0;letter-spacing:-.01em}
+.head h1 .st{font-weight:500;opacity:.9}
+.head .meta{font-size:12px;margin:5px 0 0;opacity:.9}
+.ctl{display:grid;grid-template-columns:170px 170px 170px auto auto;gap:8px;align-items:end}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;line-height:1.2}
+.ctl select,.ctl input{-webkit-appearance:none;appearance:none;font:14px/1.2 Inter,Arial,sans-serif;height:38px;width:100%;padding:0 10px;border:0;border-radius:6px;background-color:#fff;color:var(--ink);margin:0}
+.ctl select{padding-right:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231f2a30' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;text-overflow:ellipsis}
+.ctl button{font:600 14px Inter,Arial,sans-serif;height:38px;padding:0 14px;border-radius:6px;border:1px solid #fff;background:transparent;color:#fff;cursor:pointer;white-space:nowrap;margin:0}
+.ctl button.solid{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.ctl :focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.accent{height:5px;background:linear-gradient(90deg,var(--teal),var(--yellow))}
+
+/* three columns */
+.grid{display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1fr) minmax(0,1.15fr);gap:20px;padding:16px 22px}
+.col{display:flex;flex-direction:column;gap:14px}
+.secbar{font:700 13px 'Roboto Slab',Georgia,serif;color:#fff;background:linear-gradient(90deg,var(--teal),var(--teal) 55%,var(--yellow));padding:5px 10px;margin:0 0 8px;border-radius:0 3px 3px 0}
+.mapbox{position:relative;flex:1;min-height:380px;background:#f7f9fa;border:1px solid var(--rule)}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.mapkey{display:flex;gap:14px;font-size:11.5px;color:var(--soft);margin-top:6px}
+.mapkey i{display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-right:5px;border-radius:2px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{background:var(--teal);color:#fff;font-weight:600;font-size:12px;text-align:right;padding:5px 8px}
+th:first-child,td:first-child{text-align:left}
+td{padding:5px 8px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td:first-child{white-space:normal}
+tr:nth-child(even) td{background:#f6fafb}
+.c36{color:var(--coral);font-weight:600}
+.big{font:700 24px/1.1 'Roboto Slab',Georgia,serif;color:var(--coral);margin:10px 0 0}
+.small{font-size:11.5px;color:var(--soft);margin:2px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{background:var(--tealpale);border-left:4px solid var(--teal);padding:8px 10px}
+.tile .v{font:700 26px/1 'Roboto Slab',Georgia,serif}
+.tile .l{font-size:12px;font-weight:600;margin-top:4px;line-height:1.25}
+.tile .s{font-size:11px;color:var(--soft)}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:99px}
+.tag.up{background:#d9f0ea;color:#16725a}.tag.dn{background:#fde1e5;color:#b42339}.tag.na{background:#eef1f2;color:var(--soft)}
+.callout{background:var(--yellowpale);border:2px solid var(--yellow);border-radius:10px;padding:12px 14px;flex:1;display:flex;flex-direction:column}
+.callout h3{font:700 15px 'Roboto Slab',Georgia,serif;margin:0 0 6px}
+.callout p{margin:0 0 10px;font-size:13px}
+.need{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:auto}
+.need div{background:#fff;border-radius:6px;padding:8px 10px}
+.need .v{font:700 26px/1 'Roboto Slab',Georgia,serif;color:var(--coral)}
+.need .l{font-size:12px;font-weight:600;margin-top:2px}
+.need .s{font-size:11px;color:var(--soft)}
+
+/* notes strip */
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:10.5px;line-height:1.4;color:var(--soft);border-top:1px solid var(--rule);margin:0 22px;padding:8px 0 4px}
+.notes p{margin:0}
+.foot{display:flex;justify-content:space-between;padding:6px 22px 10px;font-size:11px;font-weight:600}
+.foot b{color:var(--teal)}
+
+@media(max-width:1180px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.col.c3{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px}.head{grid-template-columns:1fr}.ctl{grid-template-columns:repeat(3,minmax(0,1fr)) auto auto}}
+@media(max-width:760px){.grid,.col.c3{grid-template-columns:1fr;display:flex;flex-direction:column}.mapbox{min-height:300px}.ctl{grid-template-columns:1fr 1fr}.ctl label:nth-of-type(3){grid-column:1/-1}.notes{grid-template-columns:1fr}.hide-s{display:none}}
+@media print{@page{size:A4 landscape;margin:8mm}html,body{background:#fff}.wrap{max-width:none;padding:0}.sheet{box-shadow:none}.ctl{display:none}.head{grid-template-columns:1fr}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+
+<div class="wrap">
+  <article class="sheet" aria-live="polite">
+    <header class="head">
+      <div>
+        <p class="series">Population Ageing and Public Healthcare Infrastructure in Districts and States · District fact sheet</p>
+        <h1><span id="dname">…</span><span class="st">, <span id="sname"></span></span></h1>
+        <p class="meta"><span id="dcode"></span> · Elderly 60+ and 80+, 2016 and projected 2036</p>
+      </div>
+      <div class="ctl">
+        <label for="state">State<select id="state"></select></label>
+        <label for="dist">District<select id="dist"></select></label>
+        <label for="find">Search<input id="find" list="names" placeholder="Type a district" autocomplete="off"></label>
+        <datalist id="names"></datalist>
+        <button id="prev" type="button">Previous</button>
+        <button id="next" type="button" class="solid">Next</button>
+      </div>
+    </header>
+    <div class="accent"></div>
+
+    <div class="grid">
+      <div class="col">
+        <div class="secbar">District location</div>
+        <div class="mapbox"><svg id="smap" role="img" aria-label="District map"></svg></div>
+        <div class="mapkey"><span><i style="background:var(--coral)"></i>Selected district</span><span><i style="background:var(--grey)"></i>Other districts in the state</span></div>
+      </div>
+
+      <div class="col">
+        <div>
+          <div class="secbar">Elderly population</div>
+          <table id="pop"></table>
+          <p class="big" id="growth"></p>
+          <p class="small" id="growlab"></p>
+        </div>
+        <div>
+          <div class="secbar">Public health facilities (HMIS 2017)</div>
+          <div class="tiles" id="fac"></div>
+        </div>
+        <div>
+          <div class="secbar">Elderly (60+) served per facility</div>
+          <table id="per"></table>
+        </div>
+      </div>
+
+      <div class="col c3">
+        <div>
+          <div class="secbar">Highlights: facilities per 1,000 elderly (60+)</div>
+          <table id="hi"></table>
+        </div>
+        <div class="callout">
+          <h3>Interpretation</h3>
+          <p id="ip"></p>
+          <div class="need" id="need"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <p><b>Sources:</b> Facilities: HMIS 2017 (rural public facilities; urban PHCs and private facilities not counted). Elderly population: state projections for 2016 and 2036 (Technical Group on Population Projections, 2020) allocated to NFHS-5 districts by NFHS-5 weighted share. Boundaries: Survey of India.</p>
+      <p><b>Criteria:</b> Facilities per 1,000 elderly = facilities ÷ population aged 60+ × 1,000. 2036 assumes no facilities are added after 2017; additional facilities keep the 2016 ratio. The elderly share is the same across districts of a state, as projections are allocated by district size. 2036 % of population is not shown (no 2036 total population).</p>
+    </div>
+    <div class="foot"><span><b>[</b> Population Ageing and Public Healthcare <b>]</b></span><span id="footname"></span></div>
+  </article>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const fmt = v => v == null || !isFinite(v) ? '—' : Math.round(v).toLocaleString('en-IN');
+const f2 = v => v == null || !isFinite(v) ? '—' : v >= 0.1 ? v.toFixed(2) : v >= 0.01 ? v.toFixed(3) : v === 0 ? '0' : v.toFixed(4);
+const pct = v => v == null || !isFinite(v) ? '—' : v.toFixed(1) + '%';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FAC = [['phc','PHCs','Primary Health Centres'],['chc','CHCs','Community Health Centres'],['dh','DHs','District Hospitals']];
+let D = [], G = {}, ST = {}, byState = {}, order = [], cur = null, boxes = {};
+
+function bbox(p){let a=1e9,b=1e9,c=-1e9,d=-1e9;const n=p.match(/-?\d+/g)||[];for(let i=0;i<n.length;i+=2){const x=+n[i],y=+n[i+1];if(x<a)a=x;if(x>c)c=x;if(y<b)b=y;if(y>d)d=y}return [a,b,c,d]}
+
+// add up districts to get state totals (for "vs state average")
+function stateTotals(){
+  for (const r of D){
+    const s = ST[r.s] ||= {e60:0,f60:0,phc:0,chc:0,dh:0,tp:0,etp:0};
+    if (r.tp && r.e60){ s.tp += r.tp; s.etp += r.e60; }
+    if (r.e60 && r.f60 && r.phc != null){ s.e60 += r.e60; s.f60 += r.f60; s.phc += r.phc; s.chc += r.chc||0; s.dh += r.dh||0; }
+  }
+}
+
+function render(r){
+  cur = r; const s = ST[r.s];
+  $('dname').textContent = r.n; $('sname').textContent = r.s; $('footname').textContent = r.n + ', ' + r.s;
+  $('dcode').textContent = 'NFHS-5 district code ' + r.c;
+  try { history.replaceState(null, '', '#d-' + r.c); } catch(e) {}
+  $('state').value = r.s; fillDistricts(r.s); $('dist').value = r.c;
+
+  // elderly population table
+  const p60 = r.tp && r.e60 ? r.e60 / r.tp * 100 : null, p80 = r.tp && r.e80 ? r.e80 / r.tp * 100 : null;
+  const ch = (a,b) => a && b ? '+' + Math.round((b/a - 1) * 100) + '%' : '—';
+  $('pop').innerHTML = `<tr><th>Indicator</th><th>2016</th><th>2036</th><th>Change</th></tr>
+    <tr><td>Aged 60+ (number)</td><td>${fmt(r.e60)}</td><td class="c36">${fmt(r.f60)}</td><td>${ch(r.e60,r.f60)}</td></tr>
+    <tr><td>Aged 80+ (number)</td><td>${fmt(r.e80)}</td><td class="c36">${fmt(r.f80)}</td><td>${ch(r.e80,r.f80)}</td></tr>
+    <tr><td>Aged 60+ (%)</td><td>${pct(p60)}</td><td>—</td><td></td></tr>
+    <tr><td>Aged 80+ (%)</td><td>${pct(p80)}</td><td>—</td><td></td></tr>`;
+  $('growth').textContent = r.e60 && r.f60 ? '+' + fmt(r.f60 - r.e60) + ' more elderly by 2036' : 'No projection available';
+  $('growlab').textContent = r.e60 && r.f60 ? 'Additional people aged 60+, 2016 to 2036' : 'No separate elderly projection exists for this district.';
+
+  // facility counts
+  $('fac').innerHTML = FAC.map(([k,sh,lg]) => `<div class="tile"><div class="v">${fmt(r[k])}</div><div class="l">${lg}</div><div class="s">State total ${fmt(s[k])}</div></div>`).join('');
+
+  // elderly people served by one facility, 2016 and 2036
+  const per = (k, e) => r[k] ? fmt(e / r[k]) : (r[k] === 0 ? 'No facility' : '—');
+  $('per').innerHTML = '<tr><th>Facility</th><th>2016</th><th>2036</th><th class="hide-s">State 2016</th></tr>' +
+    FAC.map(([k,sh]) => `<tr><td>${sh}</td><td>${per(k, r.e60)}</td><td class="c36">${per(k, r.f60)}</td><td class="hide-s">${s[k] ? fmt(s.e60 / s[k]) : '—'}</td></tr>`).join('');
+
+  // facilities per 1,000 elderly, district vs state
+  const ok = r.e60 && r.f60 && r.phc != null;
+  let rows = '<tr><th>Facility</th><th>District 2016</th><th class="hide-s">State 2016</th><th>District 2036</th><th class="hide-s">State 2036</th><th>vs state</th></tr>';
+  for (const [k,sh,lg] of FAC){
+    const d16 = ok ? r[k] / r.e60 * 1000 : null, d36 = ok ? r[k] / r.f60 * 1000 : null;
+    const s16 = s.e60 ? s[k] / s.e60 * 1000 : null, s36 = s.f60 ? s[k] / s.f60 * 1000 : null;
+    const tag = d16 == null || s16 == null ? '<span class="tag na">No data</span>' : d16 >= s16 ? '<span class="tag up">Above</span>' : '<span class="tag dn">Below</span>';
+    rows += `<tr><td>${sh}</td><td>${f2(d16)}</td><td class="hide-s">${f2(s16)}</td><td class="c36">${f2(d36)}</td><td class="hide-s">${f2(s36)}</td><td>${tag}</td></tr>`;
+  }
+  $('hi').innerHTML = rows;
+
+  // interpretation: extra facilities needed by 2036 to keep the 2016 ratio
+  if (ok){
+    const g = r.f60 / r.e60, need = k => Math.max(0, Math.round(r[k] * g - r[k]));
+    $('ip').textContent = `The population aged 60+ in ${r.n} is projected to grow by ${Math.round((g-1)*100)}% between 2016 and 2036. Without new facilities, each PHC would serve about ${fmt(r.phc ? r.f60 / r.phc : null)} elderly people instead of ${fmt(r.phc ? r.e60 / r.phc : null)}. To maintain the 2016 ratio, the district would need:`;
+    $('need').innerHTML = FAC.map(([k,sh,lg]) => r[k] === 0
+      ? `<div><div class="v">—</div><div class="l">${sh}</div><div class="s">None in the district now; ratio cannot be kept</div></div>`
+      : `<div><div class="v">+${need(k)}</div><div class="l">${sh}</div><div class="s">${fmt(r[k])} now, about ${fmt(r[k] * g)} needed</div></div>`).join('');
+  } else {
+    $('ip').textContent = 'Additional facility needs cannot be calculated: facility counts or elderly projections are missing for this district.';
+    $('need').innerHTML = '';
+  }
+  drawMap(r);
+}
+
+// state map with the chosen district in coral and a labelled leader line
+function drawMap(r){
+  const mine = D.filter(x => x.s === r.s && G[x.c]);
+  let b = [1e9,1e9,-1e9,-1e9];
+  for (const x of mine){ const q = boxes[x.c] ||= bbox(G[x.c]); b = [Math.min(b[0],q[0]),Math.min(b[1],q[1]),Math.max(b[2],q[2]),Math.max(b[3],q[3])]; }
+  const w = b[2]-b[0], h = b[3]-b[1], pad = Math.max(w,h) * 0.08 + 4;
+  const vb = [b[0]-pad, b[1]-pad - h*0.12, w+2*pad, h+2*pad + h*0.12];
+  const sw = Math.max(vb[2], vb[3]) / 420;
+  let out = '';
+  for (const x of mine){ const me = x.c === r.c; out += `<path d="${G[x.c]}" fill="${me ? '#e8445a' : '#d9dcdf'}" stroke="#fff" stroke-width="${sw * 1.3}"><title>${esc(x.n)}</title></path>`; }
+  if (G[r.c]){
+    const q = boxes[r.c] ||= bbox(G[r.c]);
+    const cx = (q[0]+q[2])/2, top = q[1], ly = vb[1] + vb[3]*0.07;
+    const fs = Math.max(vb[2], vb[3]) * 0.045;
+    out += `<line x1="${cx}" y1="${top}" x2="${cx}" y2="${ly + fs*0.4}" stroke="#1f2a30" stroke-width="${sw*1.2}"/>`;
+    out += `<text x="${cx}" y="${ly}" text-anchor="${cx > vb[0]+vb[2]*0.6 ? 'end' : cx < vb[0]+vb[2]*0.4 ? 'start' : 'middle'}" font-family="Roboto Slab, Georgia, serif" font-weight="700" font-size="${fs}" fill="#1f2a30" style="paint-order:stroke;stroke:#fff;stroke-width:${fs*0.2}px">${esc(r.n)}</text>`;
+  }
+  const sm = $('smap'); sm.setAttribute('viewBox', vb.join(' ')); sm.setAttribute('preserveAspectRatio','xMidYMid meet'); sm.innerHTML = out;
+  sm.setAttribute('aria-label', 'Map of ' + r.s + ' with ' + r.n + ' highlighted');
+}
+
+function fillDistricts(s){
+  const sel = $('dist'); if (sel.dataset.s === s) return; sel.dataset.s = s;
+  sel.innerHTML = (byState[s] || []).map(x => `<option value="${x.c}">${esc(x.n)}</option>`).join('');
+}
+
+function boot(data){
+  D = data.d; G = data.geo;
+  D.sort((a,b) => a.s.localeCompare(b.s) || a.n.localeCompare(b.n));
+  for (const r of D) (byState[r.s] ||= []).push(r);
+  order = D.map(r => r.c); stateTotals();
+  $('state').innerHTML = Object.keys(byState).map(s => `<option>${esc(s)}</option>`).join('');
+  $('names').innerHTML = D.map(r => `<option value="${esc(r.n + ', ' + r.s)}"></option>`).join('');
+  $('state').addEventListener('change', e => render(byState[e.target.value][0]));
+  $('dist').addEventListener('change', e => render(D.find(r => r.c === +e.target.value)));
+  $('find').addEventListener('change', e => { const v = e.target.value.trim().toLowerCase(); const r = D.find(x => (x.n + ', ' + x.s).toLowerCase() === v || x.n.toLowerCase() === v); if (r){ render(r); e.target.value = ''; } });
+  const step = k => { const i = order.indexOf(cur.c); render(D[(i + k + D.length) % D.length]); };
+  $('next').addEventListener('click', () => step(1)); $('prev').addEventListener('click', () => step(-1));
+  const fromHash = () => { const m = location.hash.match(/^#d-(\d+)$/); return m && D.find(r => r.c === +m[1]); };
+  window.addEventListener('hashchange', () => { const r = fromHash(); if (r && r !== cur) render(r); });
+  render(fromHash() || D.find(r => r.n === 'Alwar') || D[0]);
+}
+
+fetch('factsheet_data.json').then(r => r.json()).then(boot).catch(() => { $('dname').textContent = 'Data could not be loaded'; });
+}
+</script>
